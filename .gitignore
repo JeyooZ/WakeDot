@@ -1,0 +1,26 @@
+# Build output
+AntiLock.exe
+AntiLock.pdb
+*.exe
+*.pdb
+*.dll
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build intermediates
+[Bb]in/
+[Oo]bj/
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Claude Code local workspace
+.claude/
