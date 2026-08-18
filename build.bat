@@ -1,6 +1,6 @@
 @echo off
 REM ============================================================
-REM  Build AntiLock.cs -> AntiLock.exe
+REM  Build WakeDot.cs -> WakeDot.exe
 REM  Uses the built-in .NET Framework compiler. No SDK needed.
 REM ============================================================
 
@@ -16,7 +16,7 @@ if not exist "%CSC%" (
 "%CSC%" /nologo /target:winexe /platform:anycpu ^
   /reference:"%REFS%\System.Windows.Forms.dll" ^
   /reference:"%REFS%\System.Drawing.dll" ^
-  /out:AntiLock.exe AntiLock.cs
+  /out:WakeDot.exe WakeDot.cs
 
 if errorlevel 1 (
   echo [ERROR] Build failed.
@@ -25,5 +25,5 @@ if errorlevel 1 (
 )
 
 echo.
-echo [OK] AntiLock.exe generated. Double-click it to run.
+echo [OK] WakeDot.exe generated. Double-click it to run.
 pause

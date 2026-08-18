@@ -1,6 +1,6 @@
 # Build output
-AntiLock.exe
-AntiLock.pdb
+WakeDot.exe
+WakeDot.pdb
 *.exe
 *.pdb
 *.dll
