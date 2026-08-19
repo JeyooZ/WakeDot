@@ -2,9 +2,13 @@
 
 # 🟢 WakeDot
 
-**读长文档、盯监控、开会议，不该因为没动鼠标就被锁屏打断。**
+### Windows 防锁屏与保持唤醒小工具
 
-一个极简、便携、无需安装的 Windows 防锁屏托盘小工具。
+**人在看，手没动，电脑也别锁。**
+
+一个轻量、便携、无需安装的 Windows 托盘小工具，帮助防止电脑因空闲而自动锁屏、进入屏保或休眠，全程不移动鼠标。
+
+*A tiny Windows keep-awake tray app and mouse jiggler alternative that prevents idle screen lock without moving the cursor.*
 
 **简体中文** · [English](README_EN.md)
 
@@ -12,9 +16,12 @@
 ![C#](https://img.shields.io/badge/language-C%23-512BD4?logo=dotnet&logoColor=white)
 ![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.x-512BD4)
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-success)
+[![Latest Release](https://img.shields.io/github/v/release/JeyooZ/WakeDot?label=release)](https://github.com/JeyooZ/WakeDot/releases/latest)
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 `🔘 灰色：暂停`　·　`🟢 绿色：运行中`
+
+**[⬇️ 下载 WakeDot.exe](https://github.com/JeyooZ/WakeDot/releases/latest/download/WakeDot.exe)**　·　[📖 图文使用说明](output/pdf/WakeDot使用说明书.pdf)
 
 </div>
 
@@ -27,6 +34,7 @@
 - 正在读一份很长的文档，眼睛还在看，手没动鼠标——屏幕突然锁了；
 - 盯着监控大屏、数据看板或任务进度，离开倒杯水——回来又要输密码；
 - 开着视频会议、演示或远程会话，自己没操作——自动锁屏突然打断节奏；
+- 正在下载文件、编译代码、渲染视频，或让 Codex、Claude Code 等 AI Agent 执行长时间任务——不希望电脑中途休眠；
 - 公司电脑的锁屏时间由组策略（GPO）统一设置，普通用户没有权限修改。
 
 **WakeDot** 就是为这些场景准备的。
@@ -36,6 +44,8 @@
 它安静地待在 Windows 右下角托盘里。开启后，每 60 秒发送一次几乎不会被使用的 `F15` 按键，让 Windows 知道“人还在电脑前”，从而避免基于空闲时间触发的屏保或自动锁屏。
 
 不移动鼠标，不弹窗口，不联网，也不需要管理员权限。需要时点一下，不需要时再点一下。
+
+如果你正在寻找一个 Windows 防锁屏、防休眠或 keep-awake 工具，一个不移动光标的 mouse jiggler 替代品，或者一个比大型软件更简单的 Caffeine / PowerToys Awake 类便携工具，WakeDot 正适合这些需求。
 
 > [!IMPORTANT]
 > 这是一个会模拟键盘输入的工具，并可能绕过组织设置的空闲锁屏策略。它不会隐藏自身，也不保证能绕过所有安全软件或企业策略。请只在你有权使用的设备上运行，并遵守所在组织的安全规定。
@@ -56,9 +66,9 @@
 
 ### 1. 获取程序
 
-从 [Releases](../../releases) 下载 `WakeDot.exe`。
+直接下载最新版 [WakeDot.exe](https://github.com/JeyooZ/WakeDot/releases/latest/download/WakeDot.exe)，或者打开 [Releases](https://github.com/JeyooZ/WakeDot/releases/latest) 查看版本说明和 SHA-256 校验文件。
 
-如果暂时还没有可下载的 Release，也可以按下方的[从源码构建](#build-from-source)说明自行编译。
+如果更愿意自己检查和生成程序，也可以按下方的[从源码构建](#build-from-source)说明自行编译。
 
 ### 2. 双击运行
 
@@ -219,6 +229,20 @@ WakeDot 不移动鼠标，也不会输入可见字符。不过 `F15` 仍然是�
 </details>
 
 <details>
+<summary><strong>运行下载、编译、渲染、Codex 或 Claude Code 长任务时可以使用吗？</strong></summary>
+
+可以。WakeDot 适合在你需要观察或等待长时间任务、但暂时没有键鼠操作时保持 Windows 活跃。它只负责减少空闲锁屏或休眠造成的打断，不能保证任务本身不会因为网络、软件错误或企业策略而停止。
+
+</details>
+
+<details>
+<summary><strong>它和 Mouse Jiggler、Caffeine 或 PowerToys Awake 有什么区别？</strong></summary>
+
+传统 Mouse Jiggler 通常通过鼠标活动保持电脑在线；WakeDot 改用不常见的 `F15` 输入，所以不会移动光标。Caffeine 和 PowerToys Awake 常用系统电源请求来防止休眠，而 WakeDot 主要重置 Windows 的用户空闲计时，更侧重于减少基于空闲时间触发的屏保和自动锁屏。
+
+</details>
+
+<details>
 <summary><strong>为什么 Windows 提示“未知发布者”？</strong></summary>
 
 个人开源项目发布的 exe 如果没有商业代码签名，Windows SmartScreen 或安全软件可能会显示提醒。请只从本仓库的 Releases 下载，或直接阅读源码后自行构建。
@@ -238,12 +262,6 @@ WakeDot 不移动鼠标，也不会输入可见字符。不过 `F15` 仍然是�
 不能保证。它主要针对依赖 Windows 用户空闲时间的屏保和锁屏机制。如果组织使用了其他安全软件、远程策略或忽略模拟输入的检测方式，WakeDot 可能无效。
 
 </details>
-
-## 🔎 GitHub 搜索关键词
-
-WakeDot 是一个开源的 **Windows keep awake**、**prevent screen lock**、**anti lock screen**、**screensaver blocker** 和 **system tray app**。它可以作为不移动鼠标的 **mouse jiggler alternative** 或轻量 **caffeine app**，使用 C#、WinForms、`SendInput` 和 `F15` 实现，适合寻找便携、无需管理员权限的 Windows 防锁屏 / 防休眠小工具的用户。
-
-建议的 GitHub Topics：`windows` · `csharp` · `winforms` · `keep-awake` · `prevent-sleep` · `screen-lock` · `screensaver` · `mouse-jiggler` · `caffeine` · `system-tray` · `portable` · `productivity`
 
 ## 🤝 参与贡献
 

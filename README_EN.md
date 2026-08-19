@@ -1,10 +1,10 @@
 <div align="center">
 
-# 🟢 WakeDot
+# 🟢 WakeDot — Keep Windows Awake Without Moving the Mouse
 
-**Reading, monitoring, or sitting in a meeting should not end with an unexpected lock screen.**
+**Still reading or watching? Your PC should stay awake.**
 
-A tiny, portable, zero-install Windows tray utility that helps prevent idle screen locking.
+A tiny, portable Windows system tray app that helps prevent idle screen lock, screensaver interruptions, and sleep—without moving the mouse, changing power settings, or requiring administrator rights.
 
 [简体中文](README.md) · **English**
 
@@ -12,9 +12,12 @@ A tiny, portable, zero-install Windows tray utility that helps prevent idle scre
 ![C#](https://img.shields.io/badge/language-C%23-512BD4?logo=dotnet&logoColor=white)
 ![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.x-512BD4)
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-success)
+[![Latest Release](https://img.shields.io/github/v/release/JeyooZ/WakeDot?label=release)](https://github.com/JeyooZ/WakeDot/releases/latest)
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 `🔘 Gray: paused`　·　`🟢 Green: active`
+
+**[⬇️ Download WakeDot.exe](https://github.com/JeyooZ/WakeDot/releases/latest/download/WakeDot.exe)**　·　[📖 Illustrated guide](output/pdf/WakeDot使用说明书.pdf)
 
 </div>
 
@@ -27,6 +30,7 @@ You may know the moment:
 - You are halfway through a long document, still reading but not touching the mouse — and Windows locks.
 - You are watching a dashboard, render, build, or data job, step away for a drink — and come back to a password prompt.
 - You are in a meeting, presentation, or remote session with little keyboard activity — and the lock screen interrupts the flow.
+- You are downloading, compiling, rendering, or running a long Codex, Claude Code, or other coding-agent task — and do not want Windows to sleep halfway through.
 - Your organization controls the idle timeout through Group Policy (GPO), so the setting cannot be changed by a standard user.
 
 **WakeDot** is a small utility for those situations.
@@ -36,6 +40,8 @@ You may know the moment:
 It stays quietly in the Windows notification area. When enabled, it sends an uncommon `F15` key event every 60 seconds so Windows sees recent user activity and does not trigger an idle-based screensaver or screen lock.
 
 It does not move the mouse, open a window, connect to the internet, or require administrator rights. Turn it on when needed and turn it off when you are done.
+
+If you are looking for a lightweight Windows keep-awake utility, a prevent-screen-lock tool, a no-cursor-movement mouse jiggler alternative, or a small portable alternative to Caffeine and PowerToys Awake, WakeDot is designed for that job.
 
 > [!IMPORTANT]
 > WakeDot simulates keyboard input and may bypass an organization-managed idle lock policy. It does not hide itself and cannot bypass every security product or policy. Use it only on systems you are authorized to control, and follow your organization's security requirements.
@@ -56,9 +62,9 @@ It does not move the mouse, open a window, connect to the internet, or require a
 
 ### 1. Get the app
 
-Download `WakeDot.exe` from [GitHub Releases](../../releases).
+Download the latest [WakeDot.exe](https://github.com/JeyooZ/WakeDot/releases/latest/download/WakeDot.exe), or open [GitHub Releases](https://github.com/JeyooZ/WakeDot/releases/latest) for release notes and the SHA-256 checksum file.
 
-If no release is available yet, follow the [Build from source](#build-from-source) section below.
+If you prefer to inspect and produce the executable yourself, follow the [Build from source](#build-from-source) section below.
 
 ### 2. Run it
 
@@ -221,6 +227,20 @@ WakeDot does not move the cursor or type a visible character. However, `F15` is 
 </details>
 
 <details>
+<summary><strong>Can I use it during downloads, builds, renders, Codex, or Claude Code tasks?</strong></summary>
+
+Yes. WakeDot is useful when you are watching or waiting for a long-running task but are not continuously using the keyboard or mouse. It reduces interruptions caused by idle locking or sleep; it cannot prevent the task itself from stopping because of network problems, application errors, or organizational policy.
+
+</details>
+
+<details>
+<summary><strong>How is it different from Mouse Jiggler, Caffeine, or PowerToys Awake?</strong></summary>
+
+Traditional mouse jigglers usually rely on mouse activity; WakeDot sends an uncommon `F15` input and never moves the cursor. Caffeine and PowerToys Awake commonly use system power requests to prevent sleep, while WakeDot primarily resets Windows user-idle time and focuses on screensavers and automatic locks triggered by inactivity.
+
+</details>
+
+<details>
 <summary><strong>Why does Windows show an “Unknown publisher” warning?</strong></summary>
 
 Executables from small open-source projects may trigger Windows SmartScreen or security software when they are not signed with a commercial code-signing certificate. Download only from this repository's Releases page, or review the source and build it yourself.
@@ -240,12 +260,6 @@ Yes. WakeDot has no concealment or monitoring-evasion features. Its process, Run
 No guarantee is possible. WakeDot primarily targets screensavers and lock mechanisms that rely on the Windows user-idle timer. It may not work against separate security agents, remote policies, or mechanisms that ignore simulated input.
 
 </details>
-
-## 🔎 Search keywords
-
-WakeDot is an open-source **Windows keep awake**, **prevent screen lock**, **anti lock screen**, **screensaver blocker**, and **system tray app**. It is a no-cursor-movement **mouse jiggler alternative** and lightweight **caffeine app**, built with C#, WinForms, `SendInput`, and `F15` for users looking for a portable Windows keep-awake utility that needs no administrator rights.
-
-Suggested GitHub Topics: `windows` · `csharp` · `winforms` · `keep-awake` · `prevent-sleep` · `screen-lock` · `screensaver` · `mouse-jiggler` · `caffeine` · `system-tray` · `portable` · `productivity`
 
 ## 🤝 Contributing
 
